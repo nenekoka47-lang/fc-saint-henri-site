@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Sport Adapté | FC Saint Henri</title>
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    :root {
+      --blue: #3bbcff;
+      --blue-soft: rgba(59, 188, 255, .18);
+      --blue-border: rgba(59, 188, 255, .38);
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .sport-hero {
+      min-height: 92vh;
+      padding: 140px 6vw 80px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(59, 188, 255, .28), transparent 34%),
+        radial-gradient(circle at 80% 18%, rgba(255, 255, 255, .10), transparent 30%),
+        linear-gradient(135deg, #050505 0%, #121212 50%, #070707 100%);
+    }
+
+    .sport-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .sport-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .page-kicker,
+    .section-label,
+    .glass-card h3,
+    .hero-stat strong,
+    .player-number {
+      color: var(--blue);
+    }
+
+    .page-kicker {
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 900;
+      font-size: .8rem;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .88;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+    }
+
+    .page-title span {
+      color: var(--blue);
+      text-shadow: 0 0 30px rgba(59, 188, 255, .45);
+    }
+
+    .page-lead {
+      color: rgba(255,255,255,.76);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: .3s ease;
+    }
+
+    .btn-page.primary {
+      background: var(--blue);
+      color: #070707;
+      box-shadow: 0 0 28px rgba(59, 188, 255, .35);
+    }
+
+    .btn-page.secondary {
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-page:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .hero-card,
+    .glass-card,
+    .player-card,
+    .team-card,
+    .partner-slot {
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-card {
+      min-height: 440px;
+      border-radius: 34px;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      filter: blur(55px);
+      top: -80px;
+      right: -80px;
+    }
+
+    .hero-card h2 {
+      position: relative;
+      margin: 0 0 18px;
+      font-size: 2.2rem;
+      text-transform: uppercase;
+    }
+
+    .hero-card p {
+      position: relative;
+      color: rgba(255,255,255,.72);
+      line-height: 1.8;
+    }
+
+    .hero-stats {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .hero-stat {
+      border-radius: 22px;
+      padding: 20px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-stat span {
+      color: rgba(255,255,255,.68);
+      font-weight: 800;
+    }
+
+    .section {
+      padding: 90px 6vw;
+      position: relative;
+    }
+
+    .section.alt {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(59,188,255,.12), transparent 34%),
+        #0d0d0d;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4.3rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .pro-presentation {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .glass-card {
+      border-radius: 30px;
+      padding: 30px;
+    }
+
+    .glass-card h3 {
+      margin: 0 0 16px;
+      text-transform: uppercase;
+      font-size: 1.55rem;
+    }
+
+    .glass-card p {
+      color: rgba(255,255,255,.74);
+      line-height: 1.85;
+      margin: 0 0 18px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      font-weight: 900;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .players-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .player-card {
+      position: relative;
+      min-height: 370px;
+      border-radius: 30px;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .player-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--blue-border);
+    }
+
+    .player-photo {
+      height: 270px;
+      background:
+        linear-gradient(135deg, rgba(59,188,255,.18), rgba(255,255,255,.04)),
+        #141414;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .player-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-empty {
+      color: rgba(255,255,255,.32);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      text-align: center;
+      font-size: .75rem;
+      padding: 20px;
+    }
+
+    .player-info {
+      padding: 18px;
+    }
+
+    .player-number {
+      font-weight: 950;
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 6px;
+    }
+
+    .player-name {
+      font-size: 1.15rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .player-role {
+      color: rgba(255,255,255,.58);
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      border-radius: 34px;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--blue-border);
+    }
+
+    .team-photo {
+      min-height: 310px;
+      background:
+        radial-gradient(circle at center, rgba(59,188,255,.15), transparent 45%),
+        #151515;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-content {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .team-content h3 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+    }
+
+    .team-content span {
+      color: rgba(255,255,255,.6);
+      font-weight: 800;
+    }
+
+    .team-tag {
+      flex: 0 0 auto;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #070707;
+      font-size: .72rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .partners-zone {
+      padding: 90px 6vw;
+      background: #070707;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .partner-slot {
+      min-height: 105px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.42);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      text-align: center;
+      border-radius: 26px;
+      text-decoration: none;
+      transition: .3s ease;
+    }
+
+    .partner-slot:hover {
+      color: var(--blue);
+      border-color: var(--blue-border);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 1100px) {
+      .sport-hero-content,
+      .pro-presentation {
+        grid-template-columns: 1fr;
+      }
+
+      .players-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .team-grid,
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .players-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .team-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .sport-hero {
+        padding: 120px 5vw 60px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn-page {
+        width: 100%;
+      }
+
+      .players-grid,
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .player-photo {
+        height: 255px;
+      }
+
+      .team-photo,
+      .team-photo img {
+        min-height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Accueil FC Saint Henri">
+      <img src="assets/logo-shfc.png" alt="Logo FC Saint Henri" />
+      <span><strong>Saint Henri FC</strong><small>Marseille • depuis 2007</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="masculin.html">Masculin</a>
+      <a href="feminin.html">Féminine</a>
+      <a href="sport-adapte.html">Sport adapté</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="partenaires.html">Partenaires</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="sport-hero">
+      <div class="sport-hero-content">
+        <div>
+          <div class="page-kicker">Section Sport Adapté</div>
+          <h1 class="page-title">Inclusion<br><span>Passion</span></h1>
+
+          <p class="page-lead">
+            La section Sport Adapté du FC Saint Henri permet à chaque joueur de vivre
+            le football dans un cadre bienveillant, structuré et ambitieux. Ici, le sport
+            devient un outil de confiance, de progression et de lien social.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#presentation" class="btn-page primary">Découvrir</a>
+            <a href="#effectif" class="btn-page secondary">Joueurs</a>
+            <a href="#equipe" class="btn-page secondary">Équipe</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2>Une section humaine et essentielle</h2>
+
+          <p>
+            Le FC Saint Henri place l’inclusion au cœur de son projet. Le Sport Adapté
+            donne à chacun la possibilité de progresser, de s’exprimer et de porter
+            fièrement les couleurs du club.
+          </p>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>1</strong>
+              <span>Section dédiée</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>100%</strong>
+              <span>Inclusion</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>1</strong>
+              <span>Head Coach</span>
+            </div>
+
+            <div class="hero-stat">
+              <strong>2</strong>
+              <span>Equipes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="presentation" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Notre mission</div>
+          <h2 class="section-title">Sport Adapté</h2>
+        </div>
+
+        <div class="pro-presentation">
+          <div class="glass-card">
+            <h3>Un football pour tous</h3>
+            <p>
+              Le Sport Adapté permet aux personnes en situation de handicap mental
+              ou psychique de pratiquer une activité sportive régulière, encadrée
+              et valorisante.
+            </p>
+
+            <p>
+              Au FC Saint Henri, cette section est pensée comme un vrai espace
+              d’expression, de progression et de plaisir.
+            </p>
+
+            <div class="pill-list">
+              <span class="pill">Inclusion</span>
+              <span class="pill">Respect</span>
+              <span class="pill">Confiance</span>
+              <span class="pill">Football</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <h3>Encadrement</h3>
+            <p>
+              La section est encadrée par <strong>Frederic Fouque</strong>, Head Coach
+              du Sport Adapté.
+            </p>
+
+            <p>
+              L’objectif est d’accompagner chaque joueur avec sérieux, patience et ambition,
+              tout en conservant l’esprit collectif et familial du FC Saint Henri.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="effectif" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Effectif</div>
+          <h2 class="section-title">Joueurs Sport Adapté</h2>
+        </div>
+
+        <div class="players-grid">
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 1" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 01</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 2" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 02</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 3" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 03</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 4" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 04</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 5" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 05</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 6" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 06</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 7" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 07</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+          <article class="player-card"><div class="player-photo"><img src="" alt="Photo joueur 8" /><div class="photo-empty">Photo joueur</div></div><div class="player-info"><div class="player-number">Joueur 08</div><div class="player-name">Nom Prénom</div><div class="player-role">Poste</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Équipe</div>
+          <h2 class="section-title">Groupe Sport Adapté</h2>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="team-photo">
+              <img src="" alt="Photo équipe Sport Adapté" />
+              <div class="photo-empty">Photo équipe</div>
+            </div>
+
+            <div class="team-content">
+              <div>
+                <h3>Sport Adapté</h3>
+                <span>Section inclusive du FC Saint Henri</span>
+              </div>
+              <div class="team-tag">Inclusion</div>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="team-photo">
+              <img src="" alt="Photo encadrement Sport Adapté" />
+              <div class="photo-empty">Photo staff</div>
+            </div>
+
+            <div class="team-content">
+              <div>
+                <h3>Encadrement</h3>
+                <span>Head Coach : Frederic Fouque</span>
+              </div>
+              <div class="team-tag">Staff</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners-zone">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Ils nous accompagnent</div>
+          <h2 class="section-title">Partenaires</h2>
+        </div>
+
+        <div class="partners-grid">
+          <a href="partenaires.html" class="partner-slot">Partenaire 01</a>
+          <a href="partenaires.html" class="partner-slot">Partenaire 02</a>
+          <a href="partenaires.html" class="partner-slot">Partenaire 03</a>
+          <a href="partenaires.html" class="partner-slot">Partenaire 04</a>
+          <a href="partenaires.html" class="partner-slot">Devenir partenaire</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="#top">
+      <img src="assets/logo-shfc.png" alt="FC Saint Henri" />
+    </a>
+    <p>© <span id="year"></span> Saint Henri FC — Marseille</p>
+    <div>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

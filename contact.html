@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Contact | FC Saint Henri</title>
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    :root {
+      --red: #ff253a;
+      --red-soft: rgba(255, 37, 58, .18);
+      --red-border: rgba(255, 37, 58, .38);
+      --white-soft: rgba(255,255,255,.72);
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .contact-hero {
+      min-height: 86vh;
+      padding: 140px 6vw 70px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,37,58,.28), transparent 32%),
+        radial-gradient(circle at 82% 70%, rgba(255,255,255,.10), transparent 28%),
+        linear-gradient(135deg, #050505 0%, #111 52%, #070707 100%);
+      overflow: hidden;
+    }
+
+    .contact-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .contact-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .contact-label {
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 950;
+      font-size: .8rem;
+      margin-bottom: 18px;
+    }
+
+    .contact-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .88;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+    }
+
+    .contact-title span {
+      color: var(--red);
+      text-shadow: 0 0 32px rgba(255,37,58,.45);
+    }
+
+    .contact-lead {
+      color: var(--white-soft);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      line-height: 1.8;
+      max-width: 700px;
+    }
+
+    .quick-contact {
+      display: grid;
+      gap: 16px;
+    }
+
+    .quick-card {
+      border-radius: 30px;
+      padding: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 80px rgba(0,0,0,.32);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quick-card::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      filter: blur(45px);
+      top: -60px;
+      right: -50px;
+    }
+
+    .quick-card small {
+      position: relative;
+      display: block;
+      color: rgba(255,255,255,.48);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .quick-card strong,
+    .quick-card a {
+      position: relative;
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 950;
+      text-decoration: none;
+      line-height: 1.45;
+    }
+
+    .quick-card a:hover {
+      color: var(--red);
+    }
+
+    .section {
+      padding: 90px 6vw;
+    }
+
+    .section.alt {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,37,58,.12), transparent 34%),
+        #0d0d0d;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      color: var(--red);
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4.3rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .identity-card,
+    .form-card,
+    .place-card,
+    .staff-card,
+    .social-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+    }
+
+    .identity-card,
+    .form-card {
+      padding: 32px;
+    }
+
+    .identity-card h3,
+    .form-card h3,
+    .place-card h3,
+    .staff-card h3,
+    .social-card h3 {
+      margin: 0 0 18px;
+      text-transform: uppercase;
+      color: var(--red);
+      font-size: 1.45rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 15px;
+      margin-top: 22px;
+    }
+
+    .info-line {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .info-line:last-child {
+      border-bottom: none;
+    }
+
+    .info-line small {
+      display: block;
+      color: rgba(255,255,255,.45);
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: .12em;
+      margin-bottom: 7px;
+      font-size: .7rem;
+    }
+
+    .info-line strong,
+    .info-line a {
+      color: #fff;
+      font-weight: 850;
+      text-decoration: none;
+      line-height: 1.55;
+    }
+
+    .info-line a:hover {
+      color: var(--red);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+    }
+
+    .field label {
+      color: rgba(255,255,255,.62);
+      font-weight: 850;
+      font-size: .88rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.32);
+      color: #fff;
+      border-radius: 18px;
+      padding: 15px 16px;
+      outline: none;
+      font: inherit;
+    }
+
+    .field textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--red-border);
+      box-shadow: 0 0 0 4px rgba(255,37,58,.08);
+    }
+
+    .submit-btn {
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      box-shadow: 0 0 28px rgba(255,37,58,.3);
+      transition: .3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 40px rgba(255,37,58,.45);
+    }
+
+    .form-note {
+      color: rgba(255,255,255,.52);
+      font-size: .88rem;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .place-card {
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .place-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--red-border);
+    }
+
+    .place-map {
+      min-height: 210px;
+      background:
+        radial-gradient(circle at center, rgba(255,37,58,.18), transparent 45%),
+        #151515;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.34);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .place-content {
+      padding: 24px;
+    }
+
+    .place-content p {
+      color: rgba(255,255,255,.68);
+      line-height: 1.65;
+      margin: 0 0 18px;
+    }
+
+    .map-btn,
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: rgba(255,37,58,.14);
+      border: 1px solid var(--red-border);
+      color: #fff;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .78rem;
+      transition: .3s ease;
+    }
+
+    .map-btn:hover,
+    .social-btn:hover {
+      background: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .staff-card {
+      padding: 26px;
+    }
+
+    .staff-role {
+      color: rgba(255,255,255,.45);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 950;
+      font-size: .7rem;
+      margin-bottom: 10px;
+    }
+
+    .staff-name {
+      font-size: 1.18rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .staff-contact {
+      color: rgba(255,255,255,.7);
+      line-height: 1.7;
+      font-size: .95rem;
+    }
+
+    .staff-contact a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .staff-contact a:hover {
+      color: var(--red);
+    }
+
+    .social-zone {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 22px;
+    }
+
+    .social-card {
+      padding: 26px;
+    }
+
+    .social-card p {
+      color: rgba(255,255,255,.68);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 1100px) {
+      .contact-hero-content,
+      .contact-layout,
+      .social-zone {
+        grid-template-columns: 1fr;
+      }
+
+      .staff-grid,
+      .places-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .contact-hero {
+        padding: 120px 5vw 60px;
+      }
+
+      .staff-grid,
+      .places-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-card,
+      .identity-card,
+      .form-card,
+      .staff-card,
+      .social-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Accueil FC Saint Henri">
+      <img src="assets/logo-shfc.png" alt="Logo FC Saint Henri" />
+      <span><strong>Saint Henri FC</strong><small>Marseille • depuis 2007</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="masculin.html">Masculin</a>
+      <a href="feminin.html">Féminine</a>
+      <a href="sport-adapte.html">Sport adapté</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="partenaires.html">Partenaires</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="contact-hero">
+      <div class="contact-hero-content">
+        <div>
+          <div class="contact-label">Contact officiel</div>
+          <h1 class="contact-title">Nous<br><span>Contacter</span></h1>
+
+          <p class="contact-lead">
+            Une question pour rejoindre le club, devenir partenaire, inscrire un joueur,
+            contacter un responsable ou obtenir des informations ? Retrouvez ici les
+            coordonnées officielles du FC Saint Henri.
+          </p>
+        </div>
+
+        <div class="hero-card reveal delay-1">
+          <div class="holo-card">
+            <img src="assets/logo-shfc.png" alt="Blason FC Saint Henri" />
+            <div class="scanline"></div>
+            <p>Saint Henri FC</p>
+            <span>Ensemble, visons plus haut.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Identité FFF</div>
+          <h2 class="section-title">Informations club</h2>
+        </div>
+
+        <div class="contact-layout">
+          <div class="identity-card">
+            <h3>FC Saint Henri</h3>
+
+            <div class="info-list">
+              <div class="info-line">
+                <small>Nom officiel</small>
+                <strong>SAINT HENRI F.C.</strong>
+              </div>
+
+              <div class="info-line">
+                <small>Numéro d’affiliation</small>
+                <strong>553103</strong>
+              </div>
+
+              <div class="info-line">
+                <small>Ligue</small>
+                <strong>Méditerranée</strong>
+              </div>
+
+              <div class="info-line">
+                <small>District</small>
+                <strong>Provence</strong>
+              </div>
+
+              <div class="info-line">
+                <small>Nombre d’équipes</small>
+                <strong>19 équipes</strong>
+              </div>
+
+              <div class="info-line">
+                <small>Couleurs</small>
+                <strong>Noir et rouge</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3>Envoyer un message</h3>
+
+            <form class="contact-form" action="mailto:1731081195@ligue-mediterranee.fr" method="post" enctype="text/plain">
+              <div class="field">
+                <label for="name">Nom et prénom</label>
+                <input type="text" id="name" name="Nom" placeholder="Votre nom" required />
+              </div>
+
+              <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="Email" placeholder="votre@email.fr" required />
+              </div>
+
+              <div class="field">
+                <label for="subject">Sujet</label>
+                <select id="subject" name="Sujet" required>
+                  <option value="">Choisir un sujet</option>
+                  <option>Inscription joueur / joueuse</option>
+                  <option>Section masculine</option>
+                  <option>Section féminine</option>
+                  <option>Sport adapté</option>
+                  <option>Partenariat / sponsoring</option>
+                  <option>Boutique</option>
+                  <option>Autre demande</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="Message" placeholder="Votre message..." required></textarea>
+              </div>
+
+              <button type="submit" class="submit-btn">Envoyer</button>
+
+              
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Installations</div>
+          <h2 class="section-title">Où nous trouver</h2>
+        </div>
+
+        <div class="places-grid">
+
+          <article class="place-card">
+            <div class="place-map">Stade</div>
+            <div class="place-content">
+              <h3>Stade Saint Henri</h3>
+              <p>18 Place Raphel<br>13016 Marseille</p>
+              <a class="map-btn" href="https://maps.google.com/?q=18%20Place%20Raphel%2013016%20Marseille" target="_blank">Voir la carte</a>
+            </div>
+          </article>
+
+          
+          <article class="place-card">
+            <div class="place-map">Gymnase</div>
+            <div class="place-content">
+              <h3>Gymnase Charpentier</h3>
+              <p>2 Boulevard Féraud<br>13003 Marseille</p>
+              <a class="map-btn" href="https://maps.google.com/?q=2%20Boulevard%20Feraud%2013003%20Marseille" target="_blank">Voir la carte</a>
+            </div>
+          </article>
+
+          
+
+          <article class="place-card">
+            <div class="place-map">Gymnase</div>
+            <div class="place-content">
+              <h3>Gymnase La Martine</h3>
+              <p>Chemin de la Martine<br>13015 Marseille</p>
+              <a class="map-btn" href="https://maps.google.com/?q=Chemin%20de%20la%20Martine%2013015%20Marseille" target="_blank">Voir la carte</a>
+            </div>
+          </article>
+
+          <article class="place-card">
+            <div class="place-map">Stade</div>
+            <div class="place-content">
+              <h3>Stade de l’Estaque — Vernazza</h3>
+              <p>5 Rue Jean Jacques Vernazza<br>ZAC Saumaty Seon<br>13016 Marseille</p>
+              <a class="map-btn" href="https://maps.google.com/?q=5%20Rue%20Jean%20Jacques%20Vernazza%2013016%20Marseille" target="_blank">Voir la carte</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Responsables</div>
+          <h2 class="section-title">Contacts utiles</h2>
+        </div>
+
+        <div class="staff-grid">
+
+          <article class="staff-card">
+            <div class="staff-role">Président</div>
+            <div class="staff-name">Aissanou Malek</div>
+            <div class="staff-contact">
+              <a href="mailto:1731081195@ligue-mediterranee.fr">1731081195@ligue-mediterranee.fr</a>
+            </div>
+          </article>
+
+          <article class="staff-card">
+            <div class="staff-role">Correspondant</div>
+            <div class="staff-name">Aissanou Malek</div>
+            <div class="staff-contact">
+              <a href="mailto:1731081195@ligue-mediterranee.fr">1731081195@ligue-mediterranee.fr</a>
+            </div>
+          </article>
+
+          <article class="staff-card">
+            <div class="staff-role">Secrétaire général</div>
+            <div class="staff-name">Fouque Frederic</div>
+            <div class="staff-contact">Contact via le club</div>
+          </article>
+
+          <article class="staff-card">
+            <div class="staff-role">Trésorière</div>
+            <div class="staff-name">Laaouina ep Aissanou Nawale</div>
+            <div class="staff-contact">Contact via le club</div>
+          </article>
+
+          <article class="staff-card">
+            <div class="staff-role">Référent foot loisir</div>
+            <div class="staff-name">Hamidou Irchad</div>
+            <div class="staff-contact">
+              <a href="mailto:irchad2003@gmail.com">irchad2003@gmail.com</a><br>
+              <a href="tel:0768803563">07 68 80 35 63</a>
+            </div>
+          </article>
+
+          <article class="staff-card">
+            <div class="staff-role">Responsable technique féminines</div>
+            <div class="staff-name">Aissanou Malek</div>
+            <div class="staff-contact">
+              <a href="mailto:1731081195@ligue-mediterranee.fr">1731081195@ligue-mediterranee.fr</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Réseaux sociaux</div>
+          <h2 class="section-title">Suivre le club</h2>
+        </div>
+
+        <div class="social-zone">
+          <article class="social-card">
+            <h3>Facebook</h3>
+            <p>Actualités du club, photos, annonces et vie associative.</p>
+            <a class="social-btn" href="https://www.facebook.com/profile.php?id=100054215991187" target="_blank">Ouvrir Facebook</a>
+          </article>
+
+          <article class="social-card">
+            <h3>Instagram</h3>
+            <p>Images, moments forts, coulisses et communication officielle.</p>
+            <a class="social-btn" href="https://www.instagram.com/sthenrifcofficiel/" target="_blank">Ouvrir Instagram</a>
+          </article>
+
+          <article class="social-card">
+            <h3>TikTok</h3>
+            <p>Vidéos courtes, ambiance club et contenus dynamiques.</p>
+            <a class="social-btn" href="https://www.tiktok.com/@sthenrifc" target="_blank">Ouvrir TikTok</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="#top">
+      <img src="assets/logo-shfc.png" alt="FC Saint Henri" />
+    </a>
+
+    <p>© <span id="year"></span> FC Saint Henri — Marseille</p>
+
+    <div>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

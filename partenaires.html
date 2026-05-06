@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Partenaires | FC Saint Henri</title>
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    :root {
+      --red: #ff253a;
+      --red-soft: rgba(255, 37, 58, .18);
+      --red-border: rgba(255, 37, 58, .38);
+    }
+
+    body {
+      background: #050505;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .partners-hero {
+      min-height: 92vh;
+      padding: 140px 6vw 80px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 37, 58, .30), transparent 34%),
+        radial-gradient(circle at 80% 18%, rgba(255, 255, 255, .10), transparent 30%),
+        linear-gradient(135deg, #050505 0%, #141414 50%, #070707 100%);
+    }
+
+    .partners-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .partners-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .page-kicker,
+    .section-label,
+    .thank-card h3,
+    .partner-level,
+    .number {
+      color: var(--red);
+    }
+
+    .page-kicker {
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 900;
+      font-size: .8rem;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .88;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+    }
+
+    .page-title span {
+      color: var(--red);
+      text-shadow: 0 0 30px rgba(255,37,58,.45);
+    }
+
+    .page-lead {
+      color: rgba(255,255,255,.76);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: .3s ease;
+    }
+
+    .btn-page.primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(255,37,58,.35);
+    }
+
+    .btn-page.secondary {
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-page:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .hero-panel,
+    .thank-card,
+    .partner-card,
+    .impact-card,
+    .become-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28);
+      backdrop-filter: blur(14px);
+    }
+
+    .hero-panel {
+      min-height: 440px;
+      border-radius: 34px;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      filter: blur(55px);
+      top: -80px;
+      right: -80px;
+    }
+
+    .hero-panel h2 {
+      position: relative;
+      margin: 0 0 18px;
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+
+    .hero-panel p {
+      position: relative;
+      color: rgba(255,255,255,.72);
+      line-height: 1.8;
+    }
+
+    .hero-mini-grid {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-mini {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.74);
+      font-weight: 800;
+    }
+
+    .section {
+      padding: 90px 6vw;
+      position: relative;
+    }
+
+    .section.alt {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,37,58,.12), transparent 34%),
+        #0d0d0d;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4.3rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .thanks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+    }
+
+    .thank-card {
+      border-radius: 30px;
+      padding: 32px;
+    }
+
+    .thank-card h3 {
+      margin: 0 0 16px;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+    }
+
+    .thank-card p {
+      color: rgba(255,255,255,.74);
+      line-height: 1.85;
+      margin: 0 0 18px;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .partner-card {
+      border-radius: 34px;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .partner-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--red-border);
+    }
+
+    .partner-logo {
+      min-height: 220px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at center, rgba(255,37,58,.16), transparent 45%),
+        #151515;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .partner-logo img {
+      max-width: 80%;
+      max-height: 150px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-empty {
+      color: rgba(255,255,255,.32);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      text-align: center;
+      font-size: .75rem;
+      padding: 20px;
+    }
+
+    .partner-info {
+      padding: 24px;
+    }
+
+    .partner-level {
+      font-weight: 950;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 10px;
+    }
+
+    .partner-name {
+      font-size: 1.35rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .partner-text {
+      color: rgba(255,255,255,.68);
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .partner-link {
+      display: inline-flex;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 900;
+      border-bottom: 1px solid var(--red);
+      padding-bottom: 4px;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .impact-card {
+      border-radius: 26px;
+      padding: 26px;
+    }
+
+    .number {
+      display: block;
+      font-size: 2.4rem;
+      font-weight: 950;
+      margin-bottom: 8px;
+    }
+
+    .impact-card p {
+      margin: 0;
+      color: rgba(255,255,255,.68);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .become-card {
+      border-radius: 36px;
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 32px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .become-card::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      filter: blur(80px);
+      right: -120px;
+      top: -120px;
+    }
+
+    .become-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .become-card h3 {
+      margin: 0 0 16px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      text-transform: uppercase;
+      line-height: .95;
+    }
+
+    .become-card p {
+      color: rgba(255,255,255,.72);
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .offers {
+      display: grid;
+      gap: 12px;
+    }
+
+    .offer {
+      padding: 15px 18px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.75);
+      font-weight: 850;
+    }
+
+    @media (max-width: 1100px) {
+      .partners-hero-content,
+      .thanks-grid,
+      .become-card {
+        grid-template-columns: 1fr;
+      }
+
+      .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .partners-hero {
+        padding: 120px 5vw 60px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn-page {
+        width: 100%;
+      }
+
+      .partners-grid,
+      .impact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .partner-logo {
+        min-height: 190px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Accueil FC Saint Henri">
+      <img src="assets/logo-shfc.png" alt="Logo FC Saint Henri" />
+      <span><strong>Saint Henri FC</strong><small>Marseille • depuis 2007</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="masculin.html">Masculin</a>
+      <a href="feminin.html">Féminine</a>
+      <a href="sport-adapte.html">Sport adapté</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="partenaires.html">Partenaires</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="partners-hero">
+      <div class="partners-hero-content">
+        <div>
+          <div class="page-kicker">Nos partenaires</div>
+          <h1 class="page-title">Merci<br><span>À Vous</span></h1>
+
+          <p class="page-lead">
+            Le FC Saint Henri avance grâce à celles et ceux qui croient au projet du club.
+            Entreprises, institutions, commerces locaux et soutiens fidèles : votre engagement
+            permet au club de grandir, de structurer ses sections et d’accompagner ses licenciés.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#partenaires" class="btn-page primary">Voir les partenaires</a>
+            <a href="#devenir" class="btn-page secondary">Devenir partenaire</a>
+          </div>
+        </div>
+
+        <div class="hero-card reveal delay-1">
+          <div class="holo-card">
+            <img src="assets/logo-shfc.png" alt="Blason FC Saint Henri" />
+            <div class="scanline"></div>
+            <p>Saint Henri FC</p>
+            <span>Ensemble, visons plus haut.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Remerciements</div>
+          <h2 class="section-title">Plus que des logos</h2>
+        </div>
+
+        <div class="thanks-grid">
+          <div class="thank-card">
+            <h3>Un rôle majeur</h3>
+            <p>
+              Chaque partenaire contribue directement au développement du FC Saint Henri.
+              Votre soutien aide le club à améliorer son encadrement, ses équipements,
+              ses déplacements, ses événements et l’accompagnement de ses équipes.
+            </p>
+            <p>
+              Derrière chaque maillot, chaque entraînement et chaque projet, il y a aussi
+              l’engagement de partenaires qui participent à la réussite collective.
+            </p>
+          </div>
+
+          <div class="thank-card">
+            <h3>Une aventure commune</h3>
+            <p>
+              Le FC Saint Henri souhaite construire des relations durables, sincères et utiles
+              avec ses partenaires. Notre objectif est de valoriser chaque entreprise avec sérieux,
+              professionnalisme et reconnaissance.
+            </p>
+            <p>
+              Merci à tous ceux qui accompagnent le club, ses bénévoles, ses éducateurs,
+              ses joueurs, ses joueuses et ses familles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="partenaires" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Ils nous font confiance</div>
+          <h2 class="section-title">Partenaires officiels</h2>
+        </div>
+
+        <div class="partners-grid">
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="" alt="Logo partenaire 1" />
+              <div class="logo-empty">Logo partenaire</div>
+            </div>
+            <div class="partner-info">
+              <div class="partner-level">Partenaire principal</div>
+              <div class="partner-name">Nom entreprise</div>
+              <div class="partner-text">
+                Merci pour votre confiance et votre soutien dans le développement du FC Saint Henri.
+              </div>
+              <a href="#" class="partner-link">Voir le partenaire</a>
+            </div>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="" alt="Logo partenaire 2" />
+              <div class="logo-empty">Logo partenaire</div>
+            </div>
+            <div class="partner-info">
+              <div class="partner-level">Partenaire officiel</div>
+              <div class="partner-name">Nom entreprise</div>
+              <div class="partner-text">
+                Votre accompagnement permet au club de continuer à grandir avec ambition.
+              </div>
+              <a href="#" class="partner-link">Voir le partenaire</a>
+            </div>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="" alt="Logo partenaire 3" />
+              <div class="logo-empty">Logo partenaire</div>
+            </div>
+            <div class="partner-info">
+              <div class="partner-level">Partenaire équipement</div>
+              <div class="partner-name">Nom entreprise</div>
+              <div class="partner-text">
+                Merci pour votre contribution à l’image, au confort et à la performance du club.
+              </div>
+              <a href="#" class="partner-link">Voir le partenaire</a>
+            </div>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="" alt="Logo partenaire 4" />
+              <div class="logo-empty">Logo partenaire</div>
+            </div>
+            <div class="partner-info">
+              <div class="partner-level">Partenaire local</div>
+              <div class="partner-name">Nom entreprise</div>
+              <div class="partner-text">
+                Merci de soutenir un club de quartier, familial, ambitieux et tourné vers l’avenir.
+              </div>
+              <a href="#" class="partner-link">Voir le partenaire</a>
+            </div>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="" alt="Logo partenaire 5" />
+              <div class="logo-empty">Logo partenaire</div>
+            </div>
+            <div class="partner-info">
+              <div class="partner-level">Partenaire institutionnel</div>
+              <div class="partner-name">Nom structure</div>
+              <div class="partner-text">
+                Votre soutien accompagne les actions sportives, éducatives et sociales du club.
+              </div>
+              <a href="#" class="partner-link">Voir le partenaire</a>
+            </div>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="" alt="Logo partenaire 6" />
+              <div class="logo-empty">Logo partenaire</div>
+            </div>
+            <div class="partner-info">
+              <div class="partner-level">Partenaire club</div>
+              <div class="partner-name">Nom entreprise</div>
+              <div class="partner-text">
+                Merci d’être aux côtés du FC Saint Henri et de participer à son évolution.
+              </div>
+              <a href="#" class="partner-link">Voir le partenaire</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Impact</div>
+          <h2 class="section-title">Ce que vous soutenez</h2>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <span class="number">01</span>
+            <p>La formation des jeunes joueurs et joueuses.</p>
+          </div>
+
+          <div class="impact-card">
+            <span class="number">02</span>
+            <p>Le développement du futsal au niveau régional et national.</p>
+          </div>
+
+          <div class="impact-card">
+            <span class="number">03</span>
+            <p>La structuration du football féminin.</p>
+          </div>
+
+          <div class="impact-card">
+            <span class="number">04</span>
+            <p>L’inclusion à travers la section Sport Adapté.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="devenir" class="section alt">
+      <div class="container">
+        <div class="become-card">
+          <div>
+            <div class="section-label">Rejoindre le projet</div>
+            <h3>Devenir partenaire du FC Saint Henri</h3>
+            <p>
+              Associez votre image à un club dynamique, populaire et ambitieux.
+              Le FC Saint Henri propose plusieurs formes de visibilité adaptées
+              aux entreprises, commerces, institutions et marques qui souhaitent
+              accompagner un projet sportif et humain.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="contact.html" class="btn-page primary">Nous contacter</a>
+              <a href="mailto:contact@fcsaint-henri.fr" class="btn-page secondary">Envoyer un email</a>
+            </div>
+          </div>
+
+          <div class="offers">
+            <div class="offer">Logo sur le site officiel</div>
+            <div class="offer">Présence sur supports de communication</div>
+            <div class="offer">Visibilité réseaux sociaux</div>
+            <div class="offer">Partenariat équipement ou événement</div>
+            <div class="offer">Accompagnement d’une section du club</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="#top">
+      <img src="assets/logo-shfc.png" alt="FC Saint Henri" />
+    </a>
+
+    <p>© <span id="year"></span> FC Saint Henri — Marseille</p>
+
+    <div>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

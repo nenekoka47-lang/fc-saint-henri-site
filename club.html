@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le Club | FC Saint Henri</title>
+
+  <link rel="stylesheet" href="assets/style.css" />
+
+  <style>
+    .club-hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      padding: 140px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 210, 64, .22), transparent 32%),
+        radial-gradient(circle at 80% 25%, rgba(0, 255, 255, .16), transparent 30%),
+        linear-gradient(135deg, #050505 0%, #111 45%, #070707 100%);
+    }
+
+    .club-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+    }
+
+    .club-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .club-kicker {
+      color: #ffd43b;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-weight: 800;
+      font-size: .82rem;
+      margin-bottom: 18px;
+    }
+
+    .club-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .88;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+      color: #fff;
+    }
+
+    .club-title span {
+      color: #ffd43b;
+      text-shadow: 0 0 28px rgba(255, 212, 59, .45);
+    }
+
+    .club-lead {
+      color: rgba(255,255,255,.78);
+      font-size: clamp(1rem, 2vw, 1.22rem);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+
+    .club-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .club-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: .3s ease;
+    }
+
+    .club-btn.primary {
+      background: #ffd43b;
+      color: #070707;
+      box-shadow: 0 0 28px rgba(255, 212, 59, .32);
+    }
+
+    .club-btn.secondary {
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .club-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .club-photo-card {
+      border-radius: 34px;
+      overflow: hidden;
+      position: relative;
+      min-height: 520px;
+      box-shadow: 0 35px 100px rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.14);
+    }
+
+    .club-photo-card img {
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.08) saturate(1.08);
+    }
+
+    .club-photo-card::after {
+      content: "FC SAINT HENRI";
+      position: absolute;
+      left: 22px;
+      bottom: 22px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      color: #070707;
+      background: #ffd43b;
+      font-weight: 950;
+      letter-spacing: .12em;
+      font-size: .78rem;
+    }
+
+    .club-section {
+      padding: 90px 6vw;
+      background: #070707;
+      color: #fff;
+    }
+
+    .club-section.alt {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 212, 59, .12), transparent 32%),
+        #0d0d0d;
+    }
+
+    .club-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      color: #ffd43b;
+      text-transform: uppercase;
+      font-weight: 900;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: clamp(2.2rem, 5vw, 4.5rem);
+      line-height: .95;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .story-card,
+    .stat-card,
+    .org-card,
+    .partner-slot {
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 70px rgba(0,0,0,.25);
+      backdrop-filter: blur(14px);
+    }
+
+    .story-card p {
+      color: rgba(255,255,255,.76);
+      line-height: 1.85;
+      margin: 0 0 18px;
+    }
+
+    .story-card strong {
+      color: #ffd43b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 34px;
+    }
+
+    .stat-card {
+      padding: 24px;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 950;
+      color: #ffd43b;
+      margin-bottom: 8px;
+    }
+
+    .stat-text {
+      color: rgba(255,255,255,.72);
+      font-weight: 700;
+    }
+
+    .org-top {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .org-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 145px;
+    }
+
+    .org-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255,212,59,.18), transparent 42%);
+      pointer-events: none;
+    }
+
+    .org-role {
+      position: relative;
+      color: rgba(255,255,255,.56);
+      text-transform: uppercase;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .org-name {
+      position: relative;
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .pole-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 26px;
+    }
+
+    .pole {
+      border-radius: 30px;
+      padding: 28px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .pole h3 {
+      margin: 0 0 20px;
+      font-size: 1.45rem;
+      color: #ffd43b;
+      text-transform: uppercase;
+    }
+
+    .staff-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .staff-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .staff-row:last-child {
+      border-bottom: none;
+    }
+
+    .staff-role {
+      color: rgba(255,255,255,.72);
+      font-weight: 700;
+    }
+
+    .staff-name {
+      color: #fff;
+      font-weight: 950;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(255,212,59,.12);
+      color: #ffd43b;
+      border: 1px solid rgba(255,212,59,.25);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 20px;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .partner-slot {
+      min-height: 105px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.42);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+
+    .club-cta {
+      margin-top: 42px;
+      padding: 34px;
+      border-radius: 34px;
+      background:
+        linear-gradient(135deg, rgba(255,212,59,.2), rgba(255,255,255,.04)),
+        #101010;
+      border: 1px solid rgba(255,212,59,.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .club-cta h3 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+    }
+
+    .club-cta p {
+      margin: 0;
+      color: rgba(255,255,255,.72);
+    }
+
+    @media (max-width: 1100px) {
+      .club-hero-content,
+      .story-grid,
+      .pole-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .org-top,
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .club-photo-card {
+        min-height: 420px;
+      }
+
+      .club-photo-card img {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .club-hero {
+        padding: 120px 5vw 55px;
+      }
+
+      .club-hero-actions,
+      .club-cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .club-btn {
+        width: 100%;
+      }
+
+      .club-photo-card,
+      .club-photo-card img {
+        min-height: 340px;
+      }
+
+      .org-top,
+      .stats-grid,
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .staff-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .staff-name {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FC Saint Henri - Club marseillais de futsal, football et sport adapté. Rouge et noir depuis 2007." />
+  <title>Saint Henri FC — Accueil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Accueil FC Saint Henri">
+      <img src="assets/logo-shfc.png" alt="Logo FC Saint Henri" />
+      <span><strong>Saint Henri FC</strong><small>Marseille • depuis 2007</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="masculin.html">Masculin</a>
+      <a href="feminin.html">Féminine</a>
+      <a href="sport-adapte.html">Sport adapté</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="partenaires.html">Partenaires</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="club-hero">
+      <div class="club-hero-content">
+        <div>
+          <div class="club-kicker">Depuis 2007 · Marseille 16e</div>
+          <h1 class="club-title">Le Club<br><span>Saint Henri</span></h1>
+          <p class="club-lead">
+            Club phare du 16e arrondissement de Marseille, le FC Saint Henri rassemble
+            toutes les générations autour du futsal, du football, du football féminin
+            et du sport adapté. Un club populaire, ambitieux et inclusif.
+          </p>
+
+          <div class="club-hero-actions">
+            <a href="#histoire" class="club-btn primary">Découvrir l’histoire</a>
+            <a href="#organigramme" class="club-btn secondary">Voir l’organigramme</a>
+            <a href="contact.html" class="club-btn secondary">Nous contacter</a>
+          </div>
+        </div>
+
+        <div class="club-photo-card">
+          <img
+            src="https://scontent-cdg4-2.xx.fbcdn.net/v/t51.82787-15/570838289_18073825754465892_8739694106471003691_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=13d280&_nc_ohc=P8puxBFpnjEQ7kNvwHGRKBM&_nc_oc=Ado5QyvaSyBlqOe_-axpGkCrnD6w5EKzSBJeAljOArlPAxowTRN9p1VStsPIqdTsTPDqIEsvJWmK7sRybLrEVtv8&_nc_zt=23&_nc_ht=scontent-cdg4-2.xx&_nc_gid=i4LWBtdsoLgmSjOj16-ipw&_nc_ss=7b2a8&oh=00_Af6mHe4C53v6iCFgSZOs177OTcdJqEJCJTGAXx-X7t8kHw&oe=6A009B3F"
+            alt="FC Saint Henri"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="histoire" class="club-section">
+      <div class="club-container">
+        <div class="section-head">
+          <div class="section-label">Notre identité</div>
+          <h2 class="section-title">L’histoire du club</h2>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-card">
+            <p>
+              Fondé en <strong>2007</strong>, le FC Saint Henri s’est construit avec une idée forte :
+              rendre le football accessible, ambitieux et humain au cœur du 16e arrondissement
+              de Marseille.
+            </p>
+
+            <p>
+              Au fil des saisons, le club a développé plusieurs pratiques : le futsal,
+              le football à 11, les catégories jeunes, le football féminin et le sport adapté.
+              Cette diversité fait aujourd’hui partie de l’ADN du FC Saint Henri.
+            </p>
+
+            <p>
+              Avec près de <strong>450 licenciés</strong>, le club accompagne des joueurs et joueuses
+              de tous âges, des plus jeunes jusqu’aux seniors, avec une volonté claire :
+              former, transmettre et créer un vrai sentiment d’appartenance.
+            </p>
+          </div>
+
+          <div class="story-card">
+            <p>
+              Le futsal est devenu l’un des symboles forts du projet sportif du club.
+              La montée en <strong>D2 Futsal FFF</strong> marque une étape historique pour
+              Saint Henri, pour Marseille et pour le futsal provençal.
+            </p>
+
+            <p>
+              Le FC Saint Henri porte également une vision sociale importante avec le développement
+              du sport adapté, permettant à chacun de trouver sa place dans le club.
+            </p>
+
+            <p>
+              Aujourd’hui, le club avance avec une ambition claire : devenir une référence
+              sportive, éducative et humaine, tout en restant fidèle à son quartier,
+              à ses bénévoles, à ses familles et à ses licenciés.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-number">2007</span>
+            <span class="stat-text">Création du club</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">450+</span>
+            <span class="stat-text">Licenciés environ</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">D2</span>
+            <span class="stat-text">Futsal national</span>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-number">4</span>
+            <span class="stat-text">Pôles majeurs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="organigramme" class="club-section alt">
+      <div class="club-container">
+        <div class="section-head">
+          <div class="section-label">Saison 2026/2027</div>
+          <h2 class="section-title">Organigramme</h2>
+        </div>
+
+        <div class="org-top">
+          <div class="org-card">
+            <div class="org-role">Président</div>
+            <div class="org-name">Aissanou Malek</div>
+          </div>
+
+          <div class="org-card">
+            <div class="org-role">Directeur Sportif</div>
+            <div class="org-name">Lenny Konopka Kacem</div>
+          </div>
+
+          <div class="org-card">
+            <div class="org-role">Responsable Technique Jeune</div>
+            <div class="org-name">Hamidou Irchad</div>
+          </div>
+
+          <div class="org-card">
+            <div class="org-role">Responsable Technique Féminines</div>
+            <div class="org-name">Aissanou Malek</div>
+          </div>
+
+          <div class="org-card">
+            <div class="org-role">Responsable Sport Adapté</div>
+            <div class="org-name">Fouque Frederic</div>
+          </div>
+        </div>
+
+        <div class="section-badge">Section Masculine</div>
+
+        <div class="pole-grid">
+          <div class="pole">
+            <h3>Pôle Futsal</h3>
+
+            <div class="staff-list">
+              <div class="staff-row">
+                <span class="staff-role">Head Coach Pro D2 Futsal</span>
+                <span class="staff-name">X</span>
+              </div>
+
+              <div class="staff-row">
+                <span class="staff-role">Coach Réserve D1 Futsal</span>
+                <span class="staff-name">X</span>
+              </div>
+
+              <div class="staff-row">
+                <span class="staff-role">Coach U18 Futsal</span>
+                <span class="staff-name">X</span>
+              </div>
+
+              <div class="staff-row">
+                <span class="staff-role">Coach U15 Futsal</span>
+                <span class="staff-name">X</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pole">
+            <h3>Pôle Football</h3>
+
+            <div class="staff-list">
+              <div class="staff-row"><span class="staff-role">Coach U15 Foot à 11</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U14 Foot à 11</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U13</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U12</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U12 - U13</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U11</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U10</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U10 - U11</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U9</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U8</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U7</span><span class="staff-name">X</span></div>
+              <div class="staff-row"><span class="staff-role">Coach U6</span><span class="staff-name">X</span></div>
+            </div>
+          </div>
+        </div>
+
+        
+
+          <div class="pole">
+            <h3>Mission</h3>
+            <p style="color: rgba(255,255,255,.72); line-height: 1.8; margin: 0;">
+              Développer une pratique inclusive, encadrée et valorisante, permettant à chaque joueur
+              de progresser, de s’exprimer et de vivre pleinement son appartenance au FC Saint Henri.
+            </p>
+          </div>
+        </div>
+
+        <div class="club-cta">
+          <div>
+            <h3>Rejoindre l’aventure</h3>
+            <p>Joueur, éducateur, bénévole ou partenaire : le FC Saint Henri continue de grandir.</p>
+          </div>
+
+          <a href="contact.html" class="club-btn primary">Contacter le club</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell partners reveal" id="partenaires">
+      <div class="section-title center">
+        <p class="eyebrow">Partenaires</p>
+        <h2>Un espace premium pour les sponsors.</h2>
+        <p>Cette zone est prête pour accueillir les logos des partenaires principaux du club.</p>
+      </div>
+      <div class="partner-strip">
+        <a href="partenaires.html">Partenaire 01</a>
+        <a href="partenaires.html">Partenaire 02</a>
+        <a href="partenaires.html">Partenaire 03</a>
+        <a href="partenaires.html">Partenaire 04</a>
+      </div>
+      <a class="btn primary partner-btn" href="partenaires.html">Voir les offres partenaires</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="#top"><img src="assets/logo-shfc.png" alt="FC Saint Henri" /></a>
+    <p>© <span id="year"></span> FC Saint Henri — Marseille</p>
+    <div>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

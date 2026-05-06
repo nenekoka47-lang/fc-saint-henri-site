@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Boutique | FC Saint Henri</title>
+
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    :root {
+      --red: #ff253a;
+      --red-soft: rgba(255, 37, 58, .18);
+      --red-border: rgba(255, 37, 58, .38);
+      --dark: #050505;
+    }
+
+    body {
+      background: var(--dark);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    .shop-hero {
+      min-height: 92vh;
+      padding: 140px 6vw 80px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(255, 37, 58, .30), transparent 34%),
+        radial-gradient(circle at 80% 18%, rgba(255, 255, 255, .10), transparent 30%),
+        linear-gradient(135deg, #050505 0%, #141414 50%, #070707 100%);
+    }
+
+    .shop-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+
+    .shop-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .page-kicker,
+    .section-label,
+    .shop-card h3,
+    .product-price {
+      color: var(--red);
+    }
+
+    .page-kicker {
+      text-transform: uppercase;
+      letter-spacing: .24em;
+      font-weight: 900;
+      font-size: .8rem;
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: .88;
+      text-transform: uppercase;
+      margin: 0 0 28px;
+    }
+
+    .page-title span {
+      color: var(--red);
+      text-shadow: 0 0 30px rgba(255, 37, 58, .45);
+    }
+
+    .page-lead {
+      color: rgba(255,255,255,.76);
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.8;
+      max-width: 720px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      transition: .3s ease;
+    }
+
+    .btn-page.primary {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 0 28px rgba(255, 37, 58, .35);
+    }
+
+    .btn-page.secondary {
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      background: rgba(255,255,255,.06);
+      backdrop-filter: blur(12px);
+    }
+
+    .btn-page:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+
+    .shop-card {
+      min-height: 440px;
+      border-radius: 34px;
+      padding: 34px;
+      background: linear-gradient(145deg, rgba(255,255,255,.1), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 35px 100px rgba(0,0,0,.45);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+    }
+
+    .shop-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: var(--red-soft);
+      filter: blur(55px);
+      top: -80px;
+      right: -80px;
+    }
+
+    .shop-card h3 {
+      position: relative;
+      margin: 0 0 18px;
+      font-size: 2rem;
+      text-transform: uppercase;
+    }
+
+    .shop-card p {
+      position: relative;
+      color: rgba(255,255,255,.72);
+      line-height: 1.8;
+    }
+
+    .shop-features {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .shop-feature {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(0,0,0,.28);
+      border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.74);
+      font-weight: 800;
+    }
+
+    .section {
+      padding: 90px 6vw;
+      position: relative;
+    }
+
+    .section.alt {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255,37,58,.12), transparent 34%),
+        #0d0d0d;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing: .18em;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(2.1rem, 5vw, 4.3rem);
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .shop-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .shop-tabs a {
+      padding: 12px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      font-size: .78rem;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      transition: .3s ease;
+    }
+
+    .shop-tabs a:hover {
+      color: #fff;
+      background: var(--red);
+      border-color: var(--red-border);
+      transform: translateY(-3px);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .product-card {
+      border-radius: 30px;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 22px 70px rgba(0,0,0,.3);
+      transition: .3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--red-border);
+    }
+
+    .product-photo {
+      height: 260px;
+      background:
+        radial-gradient(circle at center, rgba(255,37,58,.18), transparent 45%),
+        #151515;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-empty {
+      color: rgba(255,255,255,.32);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      text-align: center;
+      font-size: .75rem;
+      padding: 20px;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      font-size: .68rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-category {
+      color: rgba(255,255,255,.48);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .7rem;
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      color: rgba(255,255,255,.62);
+      line-height: 1.55;
+      font-size: .92rem;
+      margin-bottom: 16px;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 950;
+      margin-bottom: 16px;
+    }
+
+    .order-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: var(--red);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      transition: .3s ease;
+      box-shadow: 0 0 22px rgba(255,37,58,.28);
+    }
+
+    .order-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 34px rgba(255,37,58,.42);
+    }
+
+    .shop-note {
+      margin-top: 34px;
+      padding: 26px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,37,58,.14), rgba(255,255,255,.035));
+      border: 1px solid var(--red-border);
+      color: rgba(255,255,255,.74);
+      line-height: 1.8;
+    }
+
+    .partners-zone {
+      padding: 90px 6vw;
+      background: #070707;
+    }
+
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .partner-slot {
+      min-height: 105px;
+      display: grid;
+      place-items: center;
+      color: rgba(255,255,255,.42);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      text-align: center;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.12);
+      text-decoration: none;
+      transition: .3s ease;
+    }
+
+    .partner-slot:hover {
+      color: var(--red);
+      border-color: var(--red-border);
+      transform: translateY(-5px);
+    }
+
+    @media (max-width: 1100px) {
+      .shop-hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .partners-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shop-hero {
+        padding: 120px 5vw 60px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn-page {
+        width: 100%;
+      }
+
+      .products-grid,
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-photo {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="index.html" aria-label="Accueil FC Saint Henri">
+      <img src="assets/logo-shfc.png" alt="Logo FC Saint Henri" />
+      <span><strong>Saint Henri FC</strong><small>Marseille • depuis 2007</small></span>
+    </a>
+
+    <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="club.html">Le club</a>
+      <a href="masculin.html">Masculin</a>
+      <a href="feminin.html">Féminine</a>
+      <a href="sport-adapte.html">Sport adapté</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="partenaires.html">Partenaires</a>
+      <a href="contact.html" class="nav-cta">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="shop-hero">
+      <div class="shop-hero-content">
+        <div>
+          <div class="page-kicker">Boutique officielle</div>
+          <h1 class="page-title">Porter<br><span>Saint Henri</span></h1>
+
+          <p class="page-lead">
+            Équipements Eldera, textile club, accessoires supporters et objets aux couleurs
+            du FC Saint Henri. Une boutique pensée pour les joueurs, les familles,
+            les supporters et tous ceux qui veulent représenter le club.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#equipements" class="btn-page primary">Équipements</a>
+            <a href="#accessoires" class="btn-page secondary">Accessoires</a>
+            <a href="#bibelots" class="btn-page secondary">Bibelots</a>
+          </div>
+        </div>
+
+        <div class="shop-card">
+          <h3>Collection club</h3>
+          <p>
+            La boutique rassemble les produits officiels du FC Saint Henri :
+            équipements Eldera, vêtements, accessoires d’hiver, casquettes,
+            objets personnalisés et articles supporters.
+          </p>
+
+          <div class="shop-features">
+            <div class="shop-feature">Marque équipementier : Eldera</div>
+            <div class="shop-feature">Logo du club sur les articles</div>
+            <div class="shop-feature">Commandes via formulaire Google Form</div>
+            <div class="product-info">
+              <a href="https://forms.gle/TON-LIEN-GOOGLE-FORM" class="order-btn" target="_blank">Commander</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipements" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Collection officielle</div>
+          <h2 class="section-title">Équipements Eldera</h2>
+        </div>
+
+        <div class="shop-tabs">
+          <a href="#equipements">Équipements</a>
+          <a href="#accessoires">Accessoires</a>
+          <a href="#bibelots">Bibelots</a>
+          <a href="#hiver">Hiver</a>
+        </div>
+
+        <div class="products-grid">
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Eldera</span>
+              <img src="" alt="Maillot officiel FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Équipement</div>
+              <div class="product-title">Maillot officiel</div>
+              <div class="product-desc">Maillot FC Saint Henri avec logo du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Eldera</span>
+              <img src="" alt="Short officiel FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Équipement</div>
+              <div class="product-title">Short officiel</div>
+              <div class="product-desc">Short Eldera aux couleurs du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Eldera</span>
+              <img src="" alt="Survêtement FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Équipement</div>
+              <div class="product-title">Survêtement</div>
+              <div class="product-desc">Veste et pantalon du club, idéal entraînement et déplacement.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Eldera</span>
+              <img src="" alt="Polo officiel FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Équipement</div>
+              <div class="product-title">Polo officiel</div>
+              <div class="product-desc">Polo club avec logo FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="accessoires" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Supporters</div>
+          <h2 class="section-title">Accessoires club</h2>
+        </div>
+
+        <div class="products-grid">
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Club</span>
+              <img src="" alt="Casquette FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Accessoire</div>
+              <div class="product-title">Casquette</div>
+              <div class="product-desc">Casquette avec logo du FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Club</span>
+              <img src="" alt="Bonnet FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Accessoire</div>
+              <div class="product-title">Bonnet</div>
+              <div class="product-desc">Bonnet hiver aux couleurs du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Club</span>
+              <img src="" alt="Gants FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Accessoire</div>
+              <div class="product-title">Gants</div>
+              <div class="product-desc">Gants avec identité FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Club</span>
+              <img src="" alt="Écharpe FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Accessoire</div>
+              <div class="product-title">Écharpe</div>
+              <div class="product-desc">Écharpe supporter FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="bibelots" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Objets supporters</div>
+          <h2 class="section-title">Bibelots & goodies</h2>
+        </div>
+
+        <div class="products-grid">
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Goodies</span>
+              <img src="" alt="Mug FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Bibelot</div>
+              <div class="product-title">Mug club</div>
+              <div class="product-desc">Mug avec logo FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Goodies</span>
+              <img src="" alt="Porte-clés FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Bibelot</div>
+              <div class="product-title">Porte-clés</div>
+              <div class="product-desc">Porte-clés officiel aux couleurs du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Goodies</span>
+              <img src="" alt="Autocollants FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Bibelot</div>
+              <div class="product-title">Autocollants</div>
+              <div class="product-desc">Stickers du club pour supporters.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Goodies</span>
+              <img src="" alt="Gourde FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Bibelot</div>
+              <div class="product-title">Gourde</div>
+              <div class="product-desc">Gourde personnalisée avec logo du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="shop-note">
+          <div class="product-info">
+              <a href="https://forms.gle/TON-LIEN-GOOGLE-FORM" class="order-btn" target="_blank">Commander</a>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hiver" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Collection hiver</div>
+          <h2 class="section-title">Hiver & extérieur</h2>
+        </div>
+
+        <div class="products-grid">
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Hiver</span>
+              <img src="" alt="Doudoune FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Hiver</div>
+              <div class="product-title">Doudoune club</div>
+              <div class="product-desc">Doudoune chaude avec logo FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Hiver</span>
+              <img src="" alt="Sweat FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Hiver</div>
+              <div class="product-title">Sweat club</div>
+              <div class="product-desc">Sweat officiel aux couleurs du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Hiver</span>
+              <img src="" alt="Tour de cou FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Hiver</div>
+              <div class="product-title">Tour de cou</div>
+              <div class="product-desc">Tour de cou FC Saint Henri.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-photo">
+              <span class="product-badge">Hiver</span>
+              <img src="" alt="Pack hiver FC Saint Henri" />
+              <div class="photo-empty">Photo article</div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">Hiver</div>
+              <div class="product-title">Pack hiver</div>
+              <div class="product-desc">Bonnet, gants et tour de cou du club.</div>
+              <div class="product-price">Prix à définir</div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="partners-zone">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-label">Ils nous accompagnent</div>
+          <h2 class="section-title">Partenaires</h2>
+        </div>
+
+        <div class="partners-grid">
+          <a href="partenaires.html" class="partner-slot">Partenaire 01</a>
+          <a href="partenaires.html" class="partner-slot">Partenaire 02</a>
+          <a href="partenaires.html" class="partner-slot">Partenaire 03</a>
+          <a href="partenaires.html" class="partner-slot">Partenaire 04</a>
+          <a href="partenaires.html" class="partner-slot">Devenir partenaire</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a class="footer-logo" href="#top">
+      <img src="assets/logo-shfc.png" alt="FC Saint Henri" />
+    </a>
+
+    <p>© <span id="year"></span> FC Saint Henri — Marseille</p>
+
+    <div>
+      <a href="contact.html">Contact</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
